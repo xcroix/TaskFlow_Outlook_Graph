@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+
+  <!-- Identidad -->
+  <Id>b92b0759-6965-4164-a02e-b41cebd40de6</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Xavier Croix</ProviderName>
+  <DefaultLocale>ca-ES</DefaultLocale>
+  <DisplayName DefaultValue="TaskFlow"/>
+  <Description DefaultValue="Manage tasks directly from your emails"/>
+
+  <!-- Iconos -->
+ <IconUrl DefaultValue="https://github.com/xcroix/TaskFlow_Outlook/blob/main/Assets/TaskFlow%20-%2064x64.png"/>
+ <HighResolutionIconUrl DefaultValue="https://github.com/xcroix/TaskFlow_Outlook/blob/main/Assets/TaskFlow%20-%20128x128.png"/>
+
+
+  <!-- Domini permès -->
+  <AppDomains>
+    <AppDomain>https://YOUR_DOMAIN</AppDomain>
+  </AppDomains>
+
+  <!-- Host -->
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <!-- Requisits -->
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.10"/>
+    </Sets>
+  </Requirements>
+
+  <!-- Task Pane -->
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/index.html"/>
+      </DesktopSettings>
+      <WebSettings>
+        <SourceLocation DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/index.html"/>
+      </WebSettings>
+    </Form>
+  </FormSettings>
+
+  <!-- Permisos -->
+  <Permissions>ReadItem</Permissions>
+
+  <!-- Version Overrides -->
+  <VersionOverrides
+    xsi:type="VersionOverridesV1_1"
+    xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1">
+
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.10">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+
+          <!-- Botó principal -->
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeCommand>
+              <Id>openTaskFlow</Id>
+              <Label resid="LABEL_OPEN"/>
+              <Action xsi:type="ShowTaskpane">
+                <SourceLocation resid="TASKFLOW_PANE"/>
+                <SupportsPinning>true</SupportsPinning>
+              </Action>
+            </OfficeCommand>
+          </ExtensionPoint>
+
+          <!-- EVENT-BASED -->
+          <ExtensionPoint xsi:type="Event">
+            <Event Type="ItemSelected" FunctionName="onItemSelected"/>
+          </ExtensionPoint>
+
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16x16" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/assets/icon-80.png"/>
+        <bt:Image id="Icon.128x128" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/assets/icon-128.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="TASKFLOW_PANE" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/index.html"/>
+        <bt:Url id="EVENT_HANDLER" DefaultValue="https://xcroix.github.io/TaskFlow_Outlook/taskflow-events.html"/>
+      </bt:Urls>
+
+      <bt:ShortStrings>
+        <bt:String id="LABEL_OPEN" DefaultValue="Obrir TaskFlow"/>
+      </bt:ShortStrings>
+    </Resources>
+
+  </VersionOverrides>
+</OfficeApp>
+``
